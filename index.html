@@ -72,7 +72,7 @@ button:hover { background:#b36aff; }
 
 button:disabled {
   opacity:0.6;
-  cursor:wait;
+  cursor:not-allowed;
 }
 
 #status { font-size:13px; }
@@ -93,8 +93,8 @@ button:disabled {
 
   <p id="status">Waiting for pairing...</p>
 
-  <button disabled style="background:#39313f;cursor:not-allowed">
-    CONNECT YOUTUBE (COMING SOON)
+  <button id="youtubeButton" disabled onclick="connectYouTube()">
+    CONNECT YOUTUBE
   </button>
 
   <p>Geeohh Live Hand Chat V1</p>
@@ -106,9 +106,11 @@ const API = "https://geeohh-live-chat-api.abairgrasyn.workers.dev";
 const input = document.getElementById("code");
 const status = document.getElementById("status");
 const pairButton = document.getElementById("pairButton");
+const youtubeButton = document.getElementById("youtubeButton");
 
 input.addEventListener("input", () => {
   input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g, "");
+  youtubeButton.disabled = true;
 });
 
 async function pair() {
@@ -120,6 +122,7 @@ async function pair() {
   }
 
   pairButton.disabled = true;
+  youtubeButton.disabled = true;
   status.textContent = "Connecting to your Gorilla Tag plugin...";
 
   try {
@@ -139,6 +142,7 @@ async function pair() {
     }
 
     status.textContent = "SUCCESS! Your Gorilla Tag device is paired!";
+    youtubeButton.disabled = false;
   }
   catch (error) {
     status.textContent = "Could not connect to the server. Try again.";
@@ -147,6 +151,20 @@ async function pair() {
   finally {
     pairButton.disabled = false;
   }
+}
+
+function connectYouTube() {
+  const code = input.value.trim();
+
+  if (code.length !== 6) {
+    status.textContent = "Pair your device first.";
+    return;
+  }
+
+  status.textContent = "Opening Google sign-in...";
+
+  window.location.href =
+    API + "/oauth/start?code=" + encodeURIComponent(code);
 }
 </script>
 </body>
