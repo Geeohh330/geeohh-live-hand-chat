@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geeohh Live Hand Chat</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0; min-height:100vh; display:grid; place-items:center;
+  background:radial-gradient(circle at top,#35164f,#100b18 65%);
+  color:white; font-family:Arial,sans-serif; padding:20px;
+}
+main {
+  width:100%; max-width:460px; padding:35px;
+  background:#191222; border:1px solid #7542a0;
+  border-radius:22px; box-shadow:0 0 45px #8c35ce33;
+}
+h1 { text-align:center; color:#c58aff; }
+p { color:#c8bdd4; text-align:center; line-height:1.5; }
+label { display:block; margin:25px 0 10px; }
+input {
+  width:100%; padding:16px; border-radius:10px;
+  border:1px solid #8052a6; background:#0d0912;
+  color:white; font-size:23px; text-align:center;
+  letter-spacing:8px; text-transform:uppercase;
+}
+button {
+  width:100%; padding:16px; margin-top:15px;
+  border:0; border-radius:10px; background:#963fe0;
+  color:white; font-weight:bold; cursor:pointer;
+}
+button:hover { background:#b36aff; }
+#status { font-size:13px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>GEEOHH'S LIVE CHAT</h1>
+  <p>Connect your YouTube livestream chat to your Gorilla Tag hand.</p>
+
+  <label for="code">YOUR IN-GAME PAIRING CODE</label>
+  <input id="code" maxlength="6" placeholder="ABC123">
+
+  <button onclick="pair()">PAIR DEVICE</button>
+  <p id="status">Waiting for pairing...</p>
+
+  <button disabled style="background:#39313f;cursor:not-allowed">
+    CONNECT YOUTUBE (COMING SOON)
+  </button>
+  <p>Geeohh Live Hand Chat V1</p>
+</main>
+
+<script>
+const input = document.getElementById("code");
+
+input.addEventListener("input", () => {
+  input.value = input.value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+});
+
+function pair() {
+  const status = document.getElementById("status");
+  if(input.value.length !== 6) {
+    status.textContent = "Enter your 6-character pairing code.";
+    return;
+  }
+  status.textContent = "Website created! Backend pairing is our next step.";
+}
+</script>
+</body>
+</html>
